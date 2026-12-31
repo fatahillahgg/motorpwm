@@ -1,0 +1,13 @@
+db/
+incremental_db/
+output_files/
+simulation/
+librelane/runs/
+desim/sim/work/
+desim/sim/transcript
+_lama/
+*.vvp
+*.qws
+/demo.vcd
+vectors.txt
+rapikan.sh
