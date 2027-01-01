@@ -6,7 +6,7 @@ module tb;
     int n = 0, errors = 0;
 
     motor_core #(.RAMP_TICKS(4), .DEAD_TICKS(10)) dut (.*);
-    always #10 clk = ~clk;
+    always #250 clk = ~clk;   // 2 MHz
 
     initial begin
         file = $fopen("vectors.txt", "r");

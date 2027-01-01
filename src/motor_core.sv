@@ -1,6 +1,7 @@
 module motor_core #(
-    parameter int RAMP_TICKS = 500_000,
-    parameter int DEAD_TICKS = 50_000
+    parameter int STEP       = 1,          // default: 2 MHz (ASIC)
+    parameter int RAMP_TICKS = 20_000,
+    parameter int DEAD_TICKS = 2_000
 ) (
     input  logic       clk,
     input  logic       rst_n,
@@ -16,7 +17,7 @@ module motor_core #(
         .target(speed), .duty(duty), .dir(dir)
     );
 
-    pwm_core u_pwm (
+    pwm_core #(.STEP(STEP)) u_pwm (
         .clk(clk), .rst_n(rst_n), .duty(duty), .pwm_out(pwm)
     );
 endmodule

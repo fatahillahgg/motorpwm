@@ -5,32 +5,32 @@ module tb;
     int high;
 
     pwm_core dut (.*);
-    always #10 clk = ~clk;
+    always #250 clk = ~clk;   // 2 MHz
 
     initial begin
         $dumpfile("pwm.vcd"); $dumpvars(0, tb);
         repeat (2) @(negedge clk);
         rst_n = 1;
-        repeat (2500) @(negedge clk);      // periode pertama, thr masih 0
+        repeat (100) @(negedge clk);      // periode pertama, thr masih 0
 
         high = 0;
-        repeat (2500) begin @(negedge clk); high += pwm_out; end
+        repeat (100) begin @(negedge clk); high += pwm_out; end
         $display("duty tetap 25      : high=%0d", high);
 
         high = 0;
-        repeat (1000) begin @(negedge clk); high += pwm_out; end
+        repeat (40) begin @(negedge clk); high += pwm_out; end
         duty = 75;                         // diganti di tengah periode
-        repeat (1500) begin @(negedge clk); high += pwm_out; end
+        repeat (60) begin @(negedge clk); high += pwm_out; end
         $display("saat diganti ke 75 : high=%0d", high);
 
         high = 0;
-        repeat (2500) begin @(negedge clk); high += pwm_out; end
+        repeat (100) begin @(negedge clk); high += pwm_out; end
         $display("periode berikutnya : high=%0d", high);
 
         duty = 127;
-        repeat (2500) @(negedge clk);      // tunggu berlaku
+        repeat (100) @(negedge clk);      // tunggu berlaku
         high = 0;
-        repeat (2500) begin @(negedge clk); high += pwm_out; end
+        repeat (100) begin @(negedge clk); high += pwm_out; end
         $display("duty 127           : high=%0d", high);
         $finish;
     end

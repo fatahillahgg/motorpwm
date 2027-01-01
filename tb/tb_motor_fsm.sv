@@ -4,7 +4,7 @@ module tb;
     logic [6:0] target = 0, duty;
 
     motor_fsm #(.RAMP_TICKS(4), .DEAD_TICKS(20)) dut (.*);
-    always #10 clk = ~clk;
+    always #250 clk = ~clk;   // 2 MHz
 
     task cek(input int h_duty, input int h_dir, input int h_state);
         if (duty == h_duty && dir == h_dir && dut.state == h_state)

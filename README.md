@@ -1,6 +1,6 @@
 # PWM Controller Berbasis FPGA untuk Pengaturan Kecepatan Motor DC
 
-- src/      : core (pwm_core, motor_fsm, motor_core)
+- src/      : core (pwm_core, motor_fsm, motor_core), parameter default untuk 2 MHz
 - fpga/     : wrapper DE1-SoC, 7-segment, constraint
 - tb/       : testbench dan golden model
 - desim/    : demo DESim (ramp dipercepat)
@@ -24,9 +24,10 @@ Untuk DESim, salin `simfpga.vpi` dari demo bawaan DESim (`demos/questa/systemver
 
 | | FPGA (Cyclone V, core + wrapper) | ASIC (Sky130, core) |
 |---|---|---|
-| Ukuran | 132 ALM, 94 register | die 150 x 150 um, 765 sel |
-| Fmax | 161,13 MHz | sekitar 94 MHz (dihitung dari slack) |
-| Daya (estimasi) | 423,62 mW | sekitar 0,28 mW (tt, 25 C, 1,8 V) |
+| Clock | 50 MHz | 2 MHz |
+| Ukuran | 132 ALM, 94 register | die 150 x 150 um, 579 sel |
+| Fmax | 161,13 MHz | tidak dihitung |
+| Daya (estimasi) | 423,62 mW | sekitar 9,6 uW (tt, 25 C, 1,8 V) |
 
 ASIC: DRC 0, LVS lolos, antenna lolos, setup dan hold tanpa pelanggaran, max slew 0, satu pelanggaran max fanout pada buffer akar clock.
 

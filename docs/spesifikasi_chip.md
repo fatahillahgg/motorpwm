@@ -1,6 +1,6 @@
 # Spesifikasi Chip: PWM Controller Motor DC
 
-Clock 50 MHz, keluaran PWM 20 kHz.
+Clock FPGA 50 MHz, clock ASIC 2 MHz, keluaran PWM 20 kHz.
 
 ## 1. FPGA (Quartus Prime 25.1 Lite)
 | Parameter | Nilai | Keterangan |
@@ -19,33 +19,33 @@ Clock 50 MHz, keluaran PWM 20 kHz.
 |---|---|---|
 | Ukuran die | 150 x 150 um (0,0225 mm2) | ditetapkan di config.json |
 | Luas core | 17.759,5 um2 | |
-| Luas standard cell | 5.654 um2 | |
-| Utilisasi | 31,8% | |
+| Luas standard cell | 3.955 um2 | |
+| Utilisasi | 22,3% | |
 | Pin sinyal | 20 (+2 daya) | motor_core, tanpa LED/HEX |
-| Panjang kabel | 10.752 um | setelah routing |
+| Panjang kabel | 7.594 um | setelah routing |
 
-## 3. Isi chip ASIC (765 sel)
+## 3. Isi chip ASIC (579 sel)
 | Jenis sel | Jumlah | Fungsi |
 |---|---|---|
-| Gerbang kombinasional | 304 | hitung dan keputusan |
+| Gerbang kombinasional | 180 | hitung dan keputusan |
 | Tap cell | 245 | mencegah latch-up |
-| Buffer timing | 107 | memperbaiki timing dan slew |
-| Flip-flop | 56 | cnt, thr, timer, state, dll. |
-| Inverter | 28 | membalik sinyal |
-| Buffer clock | 25 | menyebarkan clock |
+| Buffer timing | 77 | memperbaiki timing dan slew |
+| Flip-flop | 42 | cnt, thr, timer, state, dll. |
+| Inverter | 12 | membalik sinyal |
+| Buffer clock | 23 | menyebarkan clock |
 
-Ditambah 3.431 fill cell (pengisi ruang, tanpa fungsi logika).
+Ditambah 3.875 fill cell (pengisi ruang, tanpa fungsi logika).
 
 ## 4. Power
 | Komponen | FPGA | ASIC |
 |---|---|---|
-| Total | 423,62 mW | 0,28 mW |
+| Total | 423,62 mW | 0,0096 mW |
 | Statis | 411,25 mW | hampir nol |
 | Dinamis (logika) | 0,73 mW | hampir seluruh total |
 | I/O | 11,64 mW | tidak dipisah |
 
-Power ASIC 0,28 mW diambil dari power.rpt sudut nom_tt (25 C, 1,8 V).
-librelane/results/metrics.json mencatat 0,33 mW.
+Power ASIC 9,6 uW diambil dari power.rpt sudut nom_tt (25 C, 1,8 V).
+librelane/results/metrics.json mencatat 11,3 uW.
 Power FPGA berstatus Low confidence (data toggle rate belum cukup).
 
 ## 5. Hasil pemeriksaan ASIC
@@ -54,7 +54,7 @@ Power FPGA berstatus Low confidence (data toggle rate belum cukup).
 | DRC | 0 |
 | LVS | 0 error |
 | Antenna | 0 |
-| Setup / hold slack | 6,63 / 0,107 ns |
+| Setup / hold slack | 392,66 / 0,108 ns |
 | Max slew / cap | 0 / 0 |
 | Max fanout | 1 (akar clock, dibiarkan) |
 

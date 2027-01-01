@@ -1,7 +1,7 @@
 # Golden model (kunci jawaban) motor_core, ditulis dari spesifikasi.
 # Hasilnya vectors.txt: input dan output yang diharapkan untuk tiap clock.
 
-PERIOD, RAMP_TICKS, DEAD_TICKS = 2500, 4, 10
+PERIOD, RAMP_TICKS, DEAD_TICKS = 100, 4, 10   # 2 MHz: 1% = 1 clock
 
 state, timer, duty, arah = "IDLE", 0, 0, 0
 cnt, thr = 0, 0
@@ -16,9 +16,9 @@ def clock(rst_n, run, dir_req, speed):
         state, timer, duty, arah, cnt, thr = "IDLE", 0, 0, 0, 0, 0
         return
 
-    # PWM: duty diambil di akhir periode, 1% = 25 clock
+    # PWM: duty diambil di akhir periode, 1% = 1 clock
     if cnt == PERIOD - 1:
-        cnt, thr = 0, min(duty, 100) * 25
+        cnt, thr = 0, min(duty, 100)
     else:
         cnt += 1
 

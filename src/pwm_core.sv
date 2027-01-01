@@ -1,11 +1,16 @@
-module pwm_core (
+module pwm_core #(
+    parameter int STEP = 1                 // clock per 1% (2 MHz: 1, 50 MHz: 25)
+) (
     input  logic       clk,
     input  logic       rst_n,
     input  logic [6:0] duty,               // 0..100 (%)
     output logic       pwm_out
 );
-    logic [11:0] cnt;                      // penghitung 0..2499
-    logic [11:0] thr;                      // batas ON periode ini
+    localparam int PERIOD = 100 * STEP;    // 20 kHz
+    localparam int W = $clog2(PERIOD + 1);
+
+    logic [W-1:0] cnt;                     // penghitung 0..PERIOD-1
+    logic [W-1:0] thr;                      // batas ON periode ini
     logic [6:0]  duty_sat;                 // duty yang sudah dibatasi
 
     always_comb begin
@@ -17,9 +22,9 @@ module pwm_core (
         if (!rst_n) begin
             cnt <= 0;
             thr <= 0;
-        end else if (cnt == 2499) begin
+        end else if (cnt == W'(PERIOD - 1)) begin
             cnt <= 0;
-            thr <= duty_sat * 25;          // duty baru diambil di sini
+            thr <= W'(duty_sat * STEP);    // duty baru diambil di sini
         end else begin
             cnt <= cnt + 1;
         end

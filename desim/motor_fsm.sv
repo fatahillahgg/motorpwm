@@ -1,6 +1,6 @@
 module motor_fsm #(
-    parameter int RAMP_TICKS = 500_000,    // 10 ms pada 50 MHz
-    parameter int DEAD_TICKS = 50_000      // 1 ms
+    parameter int RAMP_TICKS = 20_000,     // 10 ms pada 2 MHz
+    parameter int DEAD_TICKS = 2_000       // 1 ms
 ) (
     input  logic       clk,
     input  logic       rst_n,
@@ -13,7 +13,8 @@ module motor_fsm #(
     typedef enum logic [2:0] {IDLE, RAMP, RUN, BRAKE, DEADTIME} state_t;
     state_t state;
 
-    logic [18:0] timer;
+    localparam int TW = $clog2(RAMP_TICKS > DEAD_TICKS ? RAMP_TICKS : DEAD_TICKS);
+    logic [TW-1:0] timer;
     logic [6:0]  tgt;                      // target yang sudah dibatasi
     logic        stop_req;                 // harus mengerem?
 
@@ -47,7 +48,7 @@ module motor_fsm #(
                     end else if (duty == tgt) begin
                         state <= RUN;
                         timer <= 0;
-                    end else if (timer == 19'(RAMP_TICKS - 1)) begin
+                    end else if (timer == TW'(RAMP_TICKS - 1)) begin
                         timer <= 0;
                         if (duty < tgt)   duty <= duty + 1;
                         else              duty <= duty - 1;
@@ -69,7 +70,7 @@ module motor_fsm #(
                         timer <= 0;
                         if (dir_req != dir)  state <= DEADTIME;
                         else                 state <= IDLE;
-                    end else if (timer == 19'(RAMP_TICKS - 1)) begin
+                    end else if (timer == TW'(RAMP_TICKS - 1)) begin
                         timer <= 0;
                         duty  <= duty - 1;
                     end else begin
@@ -78,7 +79,7 @@ module motor_fsm #(
                 end
 
                 DEADTIME: begin                    // jeda, lalu ganti arah
-                    if (timer == 19'(DEAD_TICKS - 1)) begin
+                    if (timer == TW'(DEAD_TICKS - 1)) begin
                         dir   <= dir_req;
                         state <= IDLE;
                         timer <= 0;

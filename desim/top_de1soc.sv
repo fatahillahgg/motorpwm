@@ -1,6 +1,7 @@
 // SW[6:0] kecepatan, SW[8] arah, KEY[1] start/stop, KEY[0] reset
 /* verilator lint_off UNUSEDSIGNAL */   // KEY[3:2], SW[7], SW[9] memang tidak dipakai
 module top_de1soc #(
+    parameter int STEP       = 25,         // CLOCK_50 = 50 MHz
     parameter int RAMP_TICKS = 500_000,
     parameter int DEAD_TICKS = 50_000
 ) (
@@ -33,7 +34,7 @@ module top_de1soc #(
     logic       pwm, dir;
     logic [6:0] duty;
 
-    motor_core #(.RAMP_TICKS(RAMP_TICKS), .DEAD_TICKS(DEAD_TICKS)) u_core (
+    motor_core #(.STEP(STEP), .RAMP_TICKS(RAMP_TICKS), .DEAD_TICKS(DEAD_TICKS)) u_core (
         .clk(CLOCK_50), .rst_n(rst_n), .run(run), .dir_req(sw[8]),
         .speed(sw[6:0]), .pwm(pwm), .dir(dir), .duty(duty)
     );
